@@ -102,25 +102,20 @@ public class Day3 {
         }
     }
 
-    /**
-     * Given the square
-     * A--B
-     * |  |
-     * D--C
-     * 
-     * For each Line
-     *  For each Column
-     *      Find A
-     *      For each matching B
-     *      Check that C and D exist
-     * 
-     * @param matrix
-     * @param match
-     * @return
-    */
     public static int CountSquares(FlatArray2D<Character> matrix, char match) {
+        /*
+        * Given any square ABCD
+        * A--B       A
+        * |  |      /  \
+        * D--C     D    B
+        *           \  /
+        *             C
+        * 
+        * For Each A searching from the Top Left towards Bottom and Right
+        *   For Each B from (A.x + 1, A.y) to (width, height)
+        *     If A, B, C and D matches this is a square
+        */
         int total = 0;
-
         for (int ay = 0; ay < matrix.getHeight(); ay++) {
             for (int ax = 0; ax < matrix.getWidth(); ax++) {
                 var a = new Point2D(ax, ay);
